@@ -62,3 +62,16 @@ impl Default for FileOptions {
         Self::new()
     }
 }
+
+#[cfg(unix)]
+impl std::os::unix::fs::OpenOptionsExt for FileOptions {
+    fn custom_flags(mut self, flags: i32) -> Self {
+        self.open_options = self.open_options.custom_flags(flags);
+        self
+    }
+
+    fn mode(mut self, mode: u32) -> Self {
+        self.open_options = self.open_options.mode(mode);
+        self
+    }
+}
